@@ -17,7 +17,7 @@ include(${cpp-library_SOURCE_DIR}/cpp-library.cmake)
 cpp_library_setup(
     DESCRIPTION "Type function to return the common return type for a set of universal argument types."
     NAMESPACE stlab
-    HEADERS common-return-type.hpp
+    HEADERS type_traits/common_return_type.hpp
     
     EXAMPLES example.cpp
     TESTS tests.cpp
