@@ -4,10 +4,31 @@
 #define STLAB_TYPE_TRAITS_COMMON_RETURN_TYPE_HPP
 
 #include <utility>
+#include <type_traits>
 
 namespace stlab {
 
 namespace detail {
+
+/// stage_2 if
+
+/// stage_1 if all types are of type void, the result is void.
+
+template <class T, class... Ts>
+struct all_void;
+
+template <class T>
+struct all_void<T> {
+    static constexpr bool value = std::is_void_v<T>;
+};
+
+template <class T, class... Ts>
+struct all_void {
+    static constexpr bool value = std::is_void_v<T> && all_void<Ts...>::value;
+};
+
+template <class T, class... Ts>
+using stage_1 = std::conditional_t<all_void<T, Ts...>::value, void, stage_2<T, Ts...>>;
 
 /// common_type implementation without std::decay
 template <class T, class... Ts>
