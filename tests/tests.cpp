@@ -27,8 +27,8 @@ TEST_CASE("common_return_type - single argument with forwarding") {
     // A& -> A&
     static_assert(std::is_same_v<common_return_type_t<A&>, A&>);
 
-    // const A -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A>, const A>);
+    // const A -> A
+    static_assert(std::is_same_v<common_return_type_t<const A>, A>);
 
     // const A& -> const A&
     static_assert(std::is_same_v<common_return_type_t<const A&>, const A&>);
@@ -48,8 +48,8 @@ TEST_CASE("common_return_type - two arguments with forwarding") {
     // A, const A -> const A&&
     static_assert(std::is_same_v<common_return_type_t<A, const A>, const A&&>);
 
-    // A, const A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<A, const A&>, const A>);
+    // A, const A& -> A
+    static_assert(std::is_same_v<common_return_type_t<A, const A&>, A>);
 
     // A&, A -> A
     static_assert(std::is_same_v<common_return_type_t<A&, A>, A>);
@@ -57,8 +57,8 @@ TEST_CASE("common_return_type - two arguments with forwarding") {
     // A&, A& -> A&
     static_assert(std::is_same_v<common_return_type_t<A&, A&>, A&>);
 
-    // A&, const A -> const A
-    static_assert(std::is_same_v<common_return_type_t<A&, const A>, const A>);
+    // A&, const A -> A
+    static_assert(std::is_same_v<common_return_type_t<A&, const A>, A>);
 
     // A&, const A& -> const A&
     static_assert(std::is_same_v<common_return_type_t<A&, const A&>, const A&>);
@@ -66,23 +66,23 @@ TEST_CASE("common_return_type - two arguments with forwarding") {
     // const A, A -> const A&&
     static_assert(std::is_same_v<common_return_type_t<const A, A>, const A&&>);
 
-    // const A, A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A, A&>, const A>);
+    // const A, A& -> A
+    static_assert(std::is_same_v<common_return_type_t<const A, A&>, A>);
 
     // const A, const A -> const A&&
     static_assert(std::is_same_v<common_return_type_t<const A, const A>, const A&&>);
 
-    // const A, const A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A, const A&>, const A>);
+    // const A, const A& -> A
+    static_assert(std::is_same_v<common_return_type_t<const A, const A&>, A>);
 
-    // const A&, A -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A&, A>, const A>);
+    // const A&, A -> A
+    static_assert(std::is_same_v<common_return_type_t<const A&, A>, A>);
 
     // const A&, A& -> const A&
     static_assert(std::is_same_v<common_return_type_t<const A&, A&>, const A&>);
 
-    // const A&, const A -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A&, const A>, const A>);
+    // const A&, const A -> A
+    static_assert(std::is_same_v<common_return_type_t<const A&, const A>, A>);
 
     // const A&, const A& -> const A&
     static_assert(std::is_same_v<common_return_type_t<const A&, const A&>, const A&>);
@@ -114,8 +114,8 @@ TEST_CASE("common_return_type - three arguments with forwarding") {
     // A, A&, const A -> const A&&
     static_assert(std::is_same_v<common_return_type_t<A, A&, const A>, const A&&>);
 
-    // A, A&, const A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<A, A&, const A&>, const A>);
+    // A, A&, const A& -> A
+    static_assert(std::is_same_v<common_return_type_t<A, A&, const A&>, A>);
 
     // A, const A, A -> const A&&
     static_assert(std::is_same_v<common_return_type_t<A, const A, A>, const A&&>);
@@ -133,13 +133,13 @@ TEST_CASE("common_return_type - three arguments with forwarding") {
     static_assert(std::is_same_v<common_return_type_t<A, const A&, A>, const A&&>);
 
     // A, const A&, A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<A, const A&, A&>, const A>);
+    static_assert(std::is_same_v<common_return_type_t<A, const A&, A&>, A>);
 
     // A, const A&, const A -> const A&&
     static_assert(std::is_same_v<common_return_type_t<A, const A&, const A>, const A&&>);
 
     // A, const A&, const A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<A, const A&, const A&>, const A>);
+    static_assert(std::is_same_v<common_return_type_t<A, const A&, const A&>, A>);
 
     // A&, A, A -> A
     static_assert(std::is_same_v<common_return_type_t<A&, A, A>, A>);
@@ -147,11 +147,11 @@ TEST_CASE("common_return_type - three arguments with forwarding") {
     // A&, A, A& -> A
     static_assert(std::is_same_v<common_return_type_t<A&, A, A&>, A>);
 
-    // A&, A, const A -> const A
-    static_assert(std::is_same_v<common_return_type_t<A&, A, const A>, const A>);
+    // A&, A, const A -> A
+    static_assert(std::is_same_v<common_return_type_t<A&, A, const A>, A>);
 
-    // A&, A, const A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<A&, A, const A&>, const A>);
+    // A&, A, const A& -> A
+    static_assert(std::is_same_v<common_return_type_t<A&, A, const A&>, A>);
 
     // A&, A&, A -> A
     static_assert(std::is_same_v<common_return_type_t<A&, A&, A>, A>);
@@ -159,32 +159,32 @@ TEST_CASE("common_return_type - three arguments with forwarding") {
     // A&, A&, A& -> A&
     static_assert(std::is_same_v<common_return_type_t<A&, A&, A&>, A&>);
 
-    // A&, A&, const A -> const A
-    static_assert(std::is_same_v<common_return_type_t<A&, A&, const A>, const A>);
+    // A&, A&, const A -> A
+    static_assert(std::is_same_v<common_return_type_t<A&, A&, const A>, A>);
 
     // A&, A&, const A& -> const A&
     static_assert(std::is_same_v<common_return_type_t<A&, A&, const A&>, const A&>);
 
-    // A&, const A, A -> const A
-    static_assert(std::is_same_v<common_return_type_t<A&, const A, A>, const A>);
+    // A&, const A, A -> A
+    static_assert(std::is_same_v<common_return_type_t<A&, const A, A>, A>);
 
-    // A&, const A, A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<A&, const A, A&>, const A>);
+    // A&, const A, A& -> A
+    static_assert(std::is_same_v<common_return_type_t<A&, const A, A&>, A>);
 
-    // A&, const A, const A -> const A
-    static_assert(std::is_same_v<common_return_type_t<A&, const A, const A>, const A>);
+    // A&, const A, const A -> A
+    static_assert(std::is_same_v<common_return_type_t<A&, const A, const A>, A>);
 
-    // A&, const A, const A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<A&, const A, const A&>, const A>);
+    // A&, const A, const A& -> A
+    static_assert(std::is_same_v<common_return_type_t<A&, const A, const A&>, A>);
 
-    // A&, const A&, A -> const A
-    static_assert(std::is_same_v<common_return_type_t<A&, const A&, A>, const A>);
+    // A&, const A&, A -> A
+    static_assert(std::is_same_v<common_return_type_t<A&, const A&, A>, A>);
 
     // A&, const A&, A& -> const A&
     static_assert(std::is_same_v<common_return_type_t<A&, const A&, A&>, const A&>);
 
-    // A&, const A&, const A -> const A
-    static_assert(std::is_same_v<common_return_type_t<A&, const A&, const A>, const A>);
+    // A&, const A&, const A -> A
+    static_assert(std::is_same_v<common_return_type_t<A&, const A&, const A>, A>);
 
     // A&, const A&, const A& -> const A&
     static_assert(std::is_same_v<common_return_type_t<A&, const A&, const A&>, const A&>);
@@ -204,14 +204,14 @@ TEST_CASE("common_return_type - three arguments with forwarding") {
     // const A, A&, A -> const A&&
     static_assert(std::is_same_v<common_return_type_t<const A, A&, A>, const A&&>);
 
-    // const A, A&, A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A, A&, A&>, const A>);
+    // const A, A&, A& -> A
+    static_assert(std::is_same_v<common_return_type_t<const A, A&, A&>, A>);
 
     // const A, A&, const A -> const A&&
     static_assert(std::is_same_v<common_return_type_t<const A, A&, const A>, const A&&>);
 
-    // const A, A&, const A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A, A&, const A&>, const A>);
+    // const A, A&, const A& -> A
+    static_assert(std::is_same_v<common_return_type_t<const A, A&, const A&>, A>);
 
     // const A, const A, A -> const A&&
     static_assert(std::is_same_v<common_return_type_t<const A, const A, A>, const A&&>);
@@ -228,59 +228,59 @@ TEST_CASE("common_return_type - three arguments with forwarding") {
     // const A, const A&, A -> const A&&
     static_assert(std::is_same_v<common_return_type_t<const A, const A&, A>, const A&&>);
 
-    // const A, const A&, A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A, const A&, A&>, const A>);
+    // const A, const A&, A& -> A
+    static_assert(std::is_same_v<common_return_type_t<const A, const A&, A&>, A>);
 
     // const A, const A&, const A -> const A&&
     static_assert(std::is_same_v<common_return_type_t<const A, const A&, const A>, const A&&>);
 
-    // const A, const A&, const A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A, const A&, const A&>, const A>);
+    // const A, const A&, const A& -> A
+    static_assert(std::is_same_v<common_return_type_t<const A, const A&, const A&>, A>);
 
-    // const A&, A, A -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A&, A, A>, const A>);
+    // const A&, A, A -> A
+    static_assert(std::is_same_v<common_return_type_t<const A&, A, A>, A>);
 
-    // const A&, A, A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A&, A, A&>, const A>);
+    // const A&, A, A& -> A
+    static_assert(std::is_same_v<common_return_type_t<const A&, A, A&>, A>);
 
-    // const A&, A, const A -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A&, A, const A>, const A>);
+    // const A&, A, const A -> A
+    static_assert(std::is_same_v<common_return_type_t<const A&, A, const A>, A>);
 
-    // const A&, A, const A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A&, A, const A&>, const A>);
+    // const A&, A, const A& -> A
+    static_assert(std::is_same_v<common_return_type_t<const A&, A, const A&>, A>);
 
     // const A&, A&, A -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A&, A&, A>, const A>);
+    static_assert(std::is_same_v<common_return_type_t<const A&, A&, A>, A>);
 
     // const A&, A&, A& -> const A&
     static_assert(std::is_same_v<common_return_type_t<const A&, A&, A&>, const A&>);
 
-    // const A&, A&, const A -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A&, A&, const A>, const A>);
+    // const A&, A&, const A -> A
+    static_assert(std::is_same_v<common_return_type_t<const A&, A&, const A>, A>);
 
     // const A&, A&, const A& -> const A&
     static_assert(std::is_same_v<common_return_type_t<const A&, A&, const A&>, const A&>);
 
-    // const A&, const A, A -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A&, const A, A>, const A>);
+    // const A&, const A, A -> A
+    static_assert(std::is_same_v<common_return_type_t<const A&, const A, A>, A>);
 
-    // const A&, const A, A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A&, const A, A&>, const A>);
+    // const A&, const A, A& -> A
+    static_assert(std::is_same_v<common_return_type_t<const A&, const A, A&>, A>);
 
-    // const A&, const A, const A -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A&, const A, const A>, const A>);
+    // const A&, const A, const A -> A
+    static_assert(std::is_same_v<common_return_type_t<const A&, const A, const A>, A>);
 
-    // const A&, const A, const A& -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A&, const A, const A&>, const A>);
+    // const A&, const A, const A& -> A
+    static_assert(std::is_same_v<common_return_type_t<const A&, const A, const A&>, A>);
 
-    // const A&, const A&, A -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A&, const A&, A>, const A>);
+    // const A&, const A&, A -> A
+    static_assert(std::is_same_v<common_return_type_t<const A&, const A&, A>, A>);
 
     // const A&, const A&, A& -> const A&
     static_assert(std::is_same_v<common_return_type_t<const A&, const A&, A&>, const A&>);
 
-    // const A&, const A&, const A -> const A
-    static_assert(std::is_same_v<common_return_type_t<const A&, const A&, const A>, const A>);
+    // const A&, const A&, const A -> A
+    static_assert(std::is_same_v<common_return_type_t<const A&, const A&, const A>, A>);
 
     // const A&, const A&, const A& -> const A&
     static_assert(std::is_same_v<common_return_type_t<const A&, const A&, const A&>, const A&>);
@@ -291,14 +291,14 @@ TEST_CASE("common_return_type - three arguments with forwarding") {
 TEST_CASE("common_return_type - cv qualifiers") {
     // Additional cases with volatile and const volatile qualifiers
 
-    // Single volatile prvalue: volatile A -> volatile A
-    static_assert(std::is_same_v<common_return_type_t<volatile A>, volatile A>);
+    // Single volatile prvalue: volatile A -> A
+    static_assert(std::is_same_v<common_return_type_t<volatile A>, A>);
 
     // Single volatile lvalue: volatile A& -> volatile A&
     static_assert(std::is_same_v<common_return_type_t<volatile A&>, volatile A&>);
 
-    // Single const volatile prvalue: const volatile A -> const volatile A
-    static_assert(std::is_same_v<common_return_type_t<const volatile A>, const volatile A>);
+    // Single const volatile prvalue: const volatile A -> A
+    static_assert(std::is_same_v<common_return_type_t<const volatile A>, A>);
 
     // Single const volatile lvalue: const volatile A& -> const volatile A&
     static_assert(std::is_same_v<common_return_type_t<const volatile A&>, const volatile A&>);
